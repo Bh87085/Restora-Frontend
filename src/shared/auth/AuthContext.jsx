@@ -34,6 +34,17 @@ export function AuthProvider({ children }) {
     return data.user;
   }, []);
 
+  // Waiter / kitchen sign-in: Staff ID + password. Same token handling as Google sign-in.
+  const staffLogin = useCallback(async (staffId, password) => {
+    const data = await apiFetch("/auth/staff/login", {
+      method: "POST",
+      body: { staff_id: staffId.trim(), password },
+    });
+    setToken(data.access_token);
+    setUser(data.user);
+    return data.user;
+  }, []);
+
   // Logout = the client discards its token (no server-side revocation in v1).
   const signOut = useCallback(() => {
     clearToken();
@@ -41,7 +52,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, signInWithGoogle, signOut }}>
+    <AuthContext.Provider value={{ user, loading, signInWithGoogle, staffLogin, updateUser: setUser, signOut }}>
       {children}
     </AuthContext.Provider>
   );

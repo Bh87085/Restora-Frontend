@@ -3,6 +3,7 @@ import { Navigate } from "react-router-dom";
 
 import { apiFetch } from "../shared/api.js";
 import { useAuth } from "../shared/auth/AuthContext.jsx";
+import AdminNav from "./AdminNav.jsx";
 import CategoryPanel from "./CategoryPanel.jsx";
 import DishForm from "./DishForm.jsx";
 
@@ -88,6 +89,7 @@ export default function AdminMenuPage() {
   return (
     <section className="section">
       <div className="container">
+        <AdminNav />
         <h1>Manage menu</h1>
         <p className="section__lead">
           Every dish, including archived ones. Archiving hides a dish from customers but keeps

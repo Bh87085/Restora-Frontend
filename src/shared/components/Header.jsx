@@ -12,7 +12,7 @@ export const NAV_LINKS = [
 ];
 
 export default function Header() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -61,6 +61,11 @@ export default function Header() {
           {user?.role === "admin" && (
             <Link to="/admin/menu" className="btn btn--ghost btn--small" onClick={closeMenu}>
               Admin
+            </Link>
+          )}
+          {!loading && !user && (
+            <Link to="/staff/login" className="nav__stafflink" onClick={closeMenu}>
+              Staff login
             </Link>
           )}
           <SignInButton />

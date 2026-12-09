@@ -44,7 +44,7 @@ export default function SignInButton() {
             referrerPolicy="no-referrer"
           />
         )}
-        <Link to="/account" className="user__name">
+        <Link to={user.staff_id ? "/staff" : "/account"} className="user__name">
           {user.full_name || user.email}
         </Link>
         <button type="button" className="btn btn--ghost btn--small" onClick={signOut}>

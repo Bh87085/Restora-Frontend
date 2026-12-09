@@ -346,3 +346,37 @@ code { font-size: 0.85em; }
   border: 1px solid var(--line); border-radius: 8px; background: #fff;
 }
 .catform input[type="number"], .admin__row input[type="number"] { width: 90px; }
+
+/* ---- Staff login and staff home ---- */
+.nav .nav__stafflink { font-size: 0.9rem; color: var(--muted); }
+.stafflogin { max-width: 460px; }
+.stafflogin__form { display: grid; gap: 1rem; }
+.stafflogin__form label {
+  display: flex; flex-direction: column; gap: 0.25rem;
+  font-size: 0.9rem; font-weight: 500;
+}
+.stafflogin__form input {
+  font: inherit; padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+.stafflogin .card + .card { margin-top: 1rem; }
+.notice { border-color: var(--brand); background: #fff3e8; }
+.notice h3 { margin-top: 0; }
+.notice--ok { border-color: #1b873f; background: #eaf7ee; margin-bottom: 1rem; }
+.stafflogin .hint { margin: 0; }
+
+/* ---- Admin: tab bar and staff screen ---- */
+.adminnav { display: flex; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.adminnav__tab {
+  padding: 0.5rem 1rem; text-decoration: none; font-weight: 600; color: var(--muted);
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.adminnav__tab--active { color: var(--brand-dark); border-bottom-color: var(--brand); }
+.credentials { margin-bottom: 1rem; }
+.credentials code { font-size: 1.1rem; font-weight: 700; }
+.badge--warn { background: #fff3e8; color: var(--brand-dark); border: 1px solid var(--brand); }
+.staffrename { display: flex; gap: 0.4rem; align-items: center; }
+.staffrename input {
+  font: inherit; padding: 0.35rem 0.6rem; flex: 1; min-width: 120px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
