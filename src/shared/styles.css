@@ -380,3 +380,21 @@ code { font-size: 0.85em; }
   font: inherit; padding: 0.35rem 0.6rem; flex: 1; min-width: 120px;
   border: 1px solid var(--line); border-radius: 8px; background: #fff;
 }
+
+/* ---- Staff area layout ---- */
+.staff { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: start; }
+.staff__side {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem;
+}
+.staff__who { display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; margin-bottom: 1rem; }
+.staff__nav { display: grid; gap: 0.25rem; }
+.staff__link {
+  padding: 0.5rem 0.7rem; border-radius: 8px; text-decoration: none; font-weight: 500;
+}
+.staff__link:hover { background: var(--bg-alt); }
+.staff__link--active { background: var(--bg-alt); color: var(--brand-dark); font-weight: 700; }
+.staffpage { max-width: 560px; }
+@media (max-width: 760px) {
+  .staff { grid-template-columns: 1fr; gap: 1rem; }
+  .staff__nav { grid-auto-flow: column; justify-content: start; }
+}

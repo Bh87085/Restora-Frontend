@@ -1,25 +1,22 @@
 import { useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { apiFetch } from "../shared/api.js";
 import { useAuth } from "../shared/auth/AuthContext.jsx";
 
 const MIN_LENGTH = 8;
 
+// Shown inside StaffLayout, which has already checked that a staff member is signed in.
 // Used twice: forced after the first login (temporary password), and later whenever a
 // staff member wants a new password.
 export default function StaffChangePasswordPage() {
-  const { user, loading, updateUser } = useAuth();
+  const { user, updateUser } = useAuth();
   const navigate = useNavigate();
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-
-  if (loading) return <section className="section"><div className="container">Loading…</div></section>;
-  if (!user) return <Navigate to="/staff/login" replace />;
-  if (!user.staff_id) return <Navigate to="/" replace />; // only staff have a password
 
   const forced = user.must_change_password;
 
@@ -59,8 +56,7 @@ export default function StaffChangePasswordPage() {
   };
 
   return (
-    <section className="section">
-      <div className="container stafflogin">
+    <div className="staffpage">
         <h1>{forced ? "Choose your own password" : "Change password"}</h1>
         <p className="section__lead">
           {forced
@@ -102,7 +98,6 @@ export default function StaffChangePasswordPage() {
             {busy ? "Saving…" : "Change password"}
           </button>
         </form>
-      </div>
-    </section>
+    </div>
   );
 }

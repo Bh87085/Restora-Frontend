@@ -9,6 +9,8 @@ import AdminMenuPage from "./admin/AdminMenuPage.jsx";
 import AdminStaffPage from "./admin/AdminStaffPage.jsx";
 import StaffLoginPage from "./staff/StaffLoginPage.jsx";
 import StaffHomePage from "./staff/StaffHomePage.jsx";
+import StaffLayout from "./staff/StaffLayout.jsx";
+import KitchenAvailabilityPage from "./staff/KitchenAvailabilityPage.jsx";
 import StaffChangePasswordPage from "./staff/StaffChangePasswordPage.jsx";
 
 export default function App() {
@@ -22,8 +24,11 @@ export default function App() {
           <Route path="/admin/menu" element={<AdminMenuPage />} />
           <Route path="/admin/staff" element={<AdminStaffPage />} />
           <Route path="/staff/login" element={<StaffLoginPage />} />
-          <Route path="/staff" element={<StaffHomePage />} />
-          <Route path="/staff/change-password" element={<StaffChangePasswordPage />} />
+          <Route path="/staff" element={<StaffLayout />}>
+            <Route index element={<StaffHomePage />} />
+            <Route path="availability" element={<KitchenAvailabilityPage />} />
+            <Route path="change-password" element={<StaffChangePasswordPage />} />
+          </Route>
           <Route path="/account" element={<AccountPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

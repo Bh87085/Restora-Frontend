@@ -1,20 +1,11 @@
 import { useEffect, useState } from "react";
 
 import { apiFetch } from "../shared/api.js";
+import VegMark from "../shared/components/VegMark.jsx";
 
 // The customer menu refetches every 30 minutes, so a kitchen "sold out" toggle
 // shows up without a manual reload. The backend re-checks at order time anyway.
 const REFRESH_MS = 30 * 60 * 1000;
-
-function VegMark({ isVeg }) {
-  return (
-    <span
-      className={`vegmark ${isVeg ? "vegmark--veg" : "vegmark--nonveg"}`}
-      role="img"
-      aria-label={isVeg ? "Vegetarian" : "Non-vegetarian"}
-    />
-  );
-}
 
 function DishCard({ item }) {
   const soldOut = !item.is_available;
