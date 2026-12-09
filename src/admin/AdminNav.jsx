@@ -7,6 +7,7 @@ export default function AdminNav() {
     <nav className="adminnav" aria-label="Admin sections">
       <NavLink to="/admin/menu" className={tab}>Menu</NavLink>
       <NavLink to="/admin/staff" className={tab}>Staff</NavLink>
+      <NavLink to="/admin/tables" className={tab}>Tables</NavLink>
     </nav>
   );
 }

@@ -5,8 +5,11 @@ import Footer from "./shared/components/Footer.jsx";
 import LandingPage from "./customer/LandingPage.jsx";
 import AccountPage from "./customer/AccountPage.jsx";
 import MenuPage from "./customer/MenuPage.jsx";
+import TableScanPage from "./customer/TableScanPage.jsx";
 import AdminMenuPage from "./admin/AdminMenuPage.jsx";
 import AdminStaffPage from "./admin/AdminStaffPage.jsx";
+import AdminTablesPage from "./admin/AdminTablesPage.jsx";
+import AdminTablesPrintPage from "./admin/AdminTablesPrintPage.jsx";
 import StaffLoginPage from "./staff/StaffLoginPage.jsx";
 import StaffHomePage from "./staff/StaffHomePage.jsx";
 import StaffLayout from "./staff/StaffLayout.jsx";
@@ -20,9 +23,12 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/t/:code" element={<TableScanPage />} />
           <Route path="/menu" element={<MenuPage />} />
           <Route path="/admin/menu" element={<AdminMenuPage />} />
           <Route path="/admin/staff" element={<AdminStaffPage />} />
+          <Route path="/admin/tables" element={<AdminTablesPage />} />
+          <Route path="/admin/tables/print" element={<AdminTablesPrintPage />} />
           <Route path="/staff/login" element={<StaffLoginPage />} />
           <Route path="/staff" element={<StaffLayout />}>
             <Route index element={<StaffHomePage />} />

@@ -398,3 +398,50 @@ code { font-size: 0.85em; }
   .staff { grid-template-columns: 1fr; gap: 1rem; }
   .staff__nav { grid-auto-flow: column; justify-content: start; }
 }
+
+/* ---- Table banner and QR scan page ---- */
+.tablebanner {
+  display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline;
+  background: #eaf7ee; border: 1px solid #1b873f; border-radius: 10px;
+  padding: 0.7rem 1rem; margin-bottom: 1.2rem;
+}
+.tablebanner strong { font-size: 1.15rem; }
+.tablebanner span { color: var(--muted); font-size: 0.9rem; }
+.scan { max-width: 520px; text-align: center; padding: 3rem 0; }
+
+/* ---- Admin: tables and QR codes ---- */
+.tablerow { gap: 1rem; }
+.tablerow__qr { background: #fff; line-height: 0; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+.tablerow__qr--off { opacity: 0.25; filter: grayscale(1); }
+.tablerow__info { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 0.2rem; }
+.tablerow__link { word-break: break-all; margin: 0; }
+.notice--bad { border-color: #b3261e; background: #fdeceb; margin-bottom: 1rem; }
+.notice--bad h3 { color: #b3261e; }
+
+/* ---- Printable QR sheet ---- */
+.qrgrid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 1.5rem; }
+.qrcard {
+  background: #fff; border: 1px dashed var(--muted); border-radius: 10px;
+  padding: 1rem; text-align: center; break-inside: avoid; page-break-inside: avoid;
+}
+.qrcard svg { width: 100%; max-width: 200px; height: auto; }
+.qrcard__number { font-size: 1.6rem; font-weight: 800; margin-top: 0.3rem; }
+.qrcard__hint { color: var(--muted); font-size: 0.85rem; }
+.printpage__blocked-msg { display: none; }
+
+@media print {
+  /* Paper gets only the cards: no site header, footer, buttons or explanations. */
+  .header, .footer, .noprint { display: none !important; }
+  body, .section, .printpage { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+  @page { margin: 12mm; }
+
+  .qrgrid { grid-template-columns: repeat(2, 1fr); gap: 8mm; margin-top: 0; }
+  .qrcard { border: 1px dashed #888; padding: 6mm; }
+  .qrcard svg { width: 6cm; height: 6cm; max-width: none; }
+  .qrcard__number { font-size: 22pt; }
+  .qrcard__hint { font-size: 10pt; color: #444; }
+
+  /* Blocked (local address): print a warning, never the QR codes. */
+  .printpage--blocked .qrgrid { display: none; }
+  .printpage--blocked .printpage__blocked-msg { display: block; font-size: 16pt; }
+}

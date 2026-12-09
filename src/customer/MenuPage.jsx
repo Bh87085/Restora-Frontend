@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { apiFetch } from "../shared/api.js";
+import TableBanner from "../shared/components/TableBanner.jsx";
 import VegMark from "../shared/components/VegMark.jsx";
 
 // The customer menu refetches every 30 minutes, so a kitchen "sold out" toggle
@@ -75,6 +76,7 @@ export default function MenuPage() {
   return (
     <section className="section">
       <div className="container">
+        <TableBanner />
         <h1>Our menu</h1>
         <p className="section__lead">Greyed-out dishes are sold out right now.</p>
 
