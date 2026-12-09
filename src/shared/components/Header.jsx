@@ -58,6 +58,11 @@ export default function Header() {
           <Link to="/menu" className="btn btn--primary btn--small" onClick={closeMenu}>
             Menu
           </Link>
+          {user && (user.role === "customer" || user.role === "admin") && (
+            <Link to="/orders" className="nav__stafflink" onClick={closeMenu}>
+              My orders
+            </Link>
+          )}
           {user?.role === "admin" && (
             <Link to="/admin/menu" className="btn btn--ghost btn--small" onClick={closeMenu}>
               Admin

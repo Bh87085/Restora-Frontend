@@ -5,6 +5,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 
 import App from "./App.jsx";
 import { AuthProvider } from "./shared/auth/AuthContext.jsx";
+import { CartProvider } from "./shared/cart/CartContext.jsx";
 import { TableProvider } from "./shared/table/TableContext.jsx";
 import { GOOGLE_CLIENT_ID } from "./shared/components/SignInButton.jsx";
 import "./shared/styles.css";
@@ -14,9 +15,11 @@ createRoot(document.getElementById("root")).render(
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID || ""}>
       <AuthProvider>
         <TableProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
+          <CartProvider>
+            <BrowserRouter>
+              <App />
+            </BrowserRouter>
+          </CartProvider>
         </TableProvider>
       </AuthProvider>
     </GoogleOAuthProvider>

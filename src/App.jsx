@@ -4,7 +4,10 @@ import Header from "./shared/components/Header.jsx";
 import Footer from "./shared/components/Footer.jsx";
 import LandingPage from "./customer/LandingPage.jsx";
 import AccountPage from "./customer/AccountPage.jsx";
+import CartPage from "./customer/CartPage.jsx";
 import MenuPage from "./customer/MenuPage.jsx";
+import MyOrdersPage from "./customer/MyOrdersPage.jsx";
+import OrderPage from "./customer/OrderPage.jsx";
 import TableScanPage from "./customer/TableScanPage.jsx";
 import AdminMenuPage from "./admin/AdminMenuPage.jsx";
 import AdminStaffPage from "./admin/AdminStaffPage.jsx";
@@ -25,6 +28,9 @@ export default function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/t/:code" element={<TableScanPage />} />
           <Route path="/menu" element={<MenuPage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/orders" element={<MyOrdersPage />} />
+          <Route path="/orders/:id" element={<OrderPage />} />
           <Route path="/admin/menu" element={<AdminMenuPage />} />
           <Route path="/admin/staff" element={<AdminStaffPage />} />
           <Route path="/admin/tables" element={<AdminTablesPage />} />

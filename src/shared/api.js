@@ -8,9 +8,12 @@ export const setToken = (token) => localStorage.setItem(TOKEN_KEY, token);
 export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
 
 export class ApiError extends Error {
-  constructor(status, message) {
+  constructor(status, message, detail) {
     super(message);
     this.status = status;
+    // The backend's raw "detail". For some errors it is an object with a machine-readable
+    // "code" and extra data (for example the new prices after a 409).
+    this.detail = detail;
   }
 }
 
@@ -32,8 +35,10 @@ export async function apiFetch(path, { method = "GET", body } = {}) {
 
   if (!response.ok) {
     let message = "Something went wrong";
+    let rawDetail;
     try {
       const detail = (await response.json()).detail;
+      rawDetail = detail;
       if (typeof detail === "string") {
         message = detail;
       } else if (Array.isArray(detail)) {
@@ -41,11 +46,13 @@ export async function apiFetch(path, { method = "GET", body } = {}) {
         message = detail
           .map((d) => `${d.loc?.slice(1).join(".") || "input"}: ${d.msg}`)
           .join("; ");
+      } else if (detail && typeof detail.message === "string") {
+        message = detail.message;
       }
     } catch {
       // The body was not JSON; keep the generic message.
     }
-    throw new ApiError(response.status, message);
+    throw new ApiError(response.status, message, rawDetail);
   }
   return response.json();
 }
