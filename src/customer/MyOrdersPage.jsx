@@ -1,25 +1,32 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { apiFetch } from "../shared/api.js";
 import { useAuth } from "../shared/auth/AuthContext.jsx";
+import LiveStatus from "../shared/components/LiveStatus.jsx";
 import { formatTime, statusLabel } from "../shared/orderStatus.js";
+import { useLiveOrders } from "../shared/realtime/useLiveOrders.js";
 
 export default function MyOrdersPage() {
   const { user, loading } = useAuth();
   const [orders, setOrders] = useState(null);
   const [error, setError] = useState("");
 
+  const load = useCallback(async () => {
+    try {
+      setOrders(await apiFetch("/orders/mine"));
+      setError("");
+    } catch (e) {
+      setError(e.message);
+    }
+  }, []);
+
   useEffect(() => {
-    if (!user) return undefined;
-    let cancelled = false;
-    apiFetch("/orders/mine")
-      .then((data) => !cancelled && setOrders(data))
-      .catch((e) => !cancelled && setError(e.message));
-    return () => {
-      cancelled = true;
-    };
-  }, [user]);
+    if (user) load();
+  }, [user, load]);
+
+  // Any change to one of my orders reloads the list.
+  const live = useLiveOrders(load, Boolean(user));
 
   if (loading) return null;
 
@@ -27,6 +34,7 @@ export default function MyOrdersPage() {
     <section className="section">
       <div className="container cart">
         <h1>My orders</h1>
+        {user && <LiveStatus live={live} onRefresh={load} />}
         {!user && <p>Please sign in to see your orders. <Link to="/menu">Back to the menu</Link></p>}
         {user && error && <p className="signin__error" role="alert">{error}</p>}
         {user && !orders && !error && <p>Loading…</p>}

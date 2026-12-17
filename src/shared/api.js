@@ -1,6 +1,6 @@
 // One place that talks to the backend: adds our token to requests and keeps it fresh.
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 const TOKEN_KEY = "restora_token";
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);

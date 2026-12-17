@@ -1,12 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { ApiError, apiFetch } from "../shared/api.js";
 import { useAuth } from "../shared/auth/AuthContext.jsx";
+import LiveStatus from "../shared/components/LiveStatus.jsx";
 import { formatTime, statusLabel } from "../shared/orderStatus.js";
-
-// Until live updates exist (a later module), the page asks the server again now and then.
-const REFRESH_MS = 20 * 1000;
+import { useLiveOrders } from "../shared/realtime/useLiveOrders.js";
 
 export default function OrderPage() {
   const { id } = useParams();
@@ -15,34 +14,37 @@ export default function OrderPage() {
   const [error, setError] = useState("");
   const [notFound, setNotFound] = useState(false);
 
+  // Which order this page shows right now. An answer for an order we already left is ignored.
+  const shownId = useRef(id);
+
+  const load = useCallback(async () => {
+    const asked = id;
+    try {
+      const data = await apiFetch(`/orders/${encodeURIComponent(asked)}`);
+      if (shownId.current !== asked) return;
+      setOrder(data);
+      setError("");
+    } catch (e) {
+      if (shownId.current !== asked) return;
+      // Someone else's order and a missing one look the same (404) on purpose.
+      if (e instanceof ApiError && (e.status === 404 || e.status === 422)) setNotFound(true);
+      else setError(e.message);
+    }
+  }, [id]);
+
   useEffect(() => {
-    if (!user) return undefined;
-    let cancelled = false;
+    shownId.current = id;
+    if (!user) return;
     setOrder(null);
     setNotFound(false);
-
-    const load = async () => {
-      try {
-        const data = await apiFetch(`/orders/${encodeURIComponent(id)}`);
-        if (!cancelled) {
-          setOrder(data);
-          setError("");
-        }
-      } catch (e) {
-        if (cancelled) return;
-        // Someone else's order and a missing one look the same (404) on purpose.
-        if (e instanceof ApiError && (e.status === 404 || e.status === 422)) setNotFound(true);
-        else setError(e.message);
-      }
-    };
-
     load();
-    const timer = setInterval(load, REFRESH_MS);
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-  }, [id, user]);
+  }, [id, user, load]);
+
+  // Reload when the server says THIS order changed (or after a reconnect, when we may have
+  // missed something). Events about the customer's other orders are not our business here.
+  const live = useLiveOrders((event) => {
+    if (event.type === "resync" || String(event.order_id) === String(id)) load();
+  }, Boolean(user));
 
   if (loading) return null;
 
@@ -87,7 +89,7 @@ export default function OrderPage() {
               <strong>₹{order.total}</strong>
             </div>
 
-            <p className="hint">This page refreshes by itself every few seconds.</p>
+            <LiveStatus live={live} onRefresh={load} />
             <p>
               <Link to="/orders" className="btn btn--ghost btn--small">All my orders</Link>{" "}
               <Link to="/menu" className="btn btn--ghost btn--small">Back to the menu</Link>

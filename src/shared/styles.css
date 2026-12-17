@@ -510,3 +510,31 @@ code { font-size: 0.85em; }
 }
 .cart__signin { margin: 1rem 0; }
 .cart__place { width: 100%; padding: 0.8rem; font-size: 1.05rem; }
+
+/* ---- staff order cards ---- */
+.ordergrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.ordercard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.ordercard__head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.ordercard__table { font-weight: 600; color: var(--brand-dark); }
+.ordercard__items { list-style: none; margin: 0; padding: 0; }
+.ordercard__items li { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.15rem 0; }
+.ordercard__foot { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.ordercard__actions { margin-left: auto; }
+
+/* Live-updates indicator on the order screens */
+.livestatus { display: flex; align-items: center; gap: 0.75rem; margin: 0.25rem 0 1rem; font-size: 0.9rem; }
+.livestatus__on { color: #1b7a3a; font-weight: 600; }
+.livestatus__off { color: var(--muted); }

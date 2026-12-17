@@ -16,7 +16,9 @@ import AdminTablesPrintPage from "./admin/AdminTablesPrintPage.jsx";
 import StaffLoginPage from "./staff/StaffLoginPage.jsx";
 import StaffHomePage from "./staff/StaffHomePage.jsx";
 import StaffLayout from "./staff/StaffLayout.jsx";
+import WaiterOrdersPage from "./staff/WaiterOrdersPage.jsx";
 import KitchenAvailabilityPage from "./staff/KitchenAvailabilityPage.jsx";
+import KitchenOrdersPage from "./staff/KitchenOrdersPage.jsx";
 import StaffChangePasswordPage from "./staff/StaffChangePasswordPage.jsx";
 
 export default function App() {
@@ -38,6 +40,8 @@ export default function App() {
           <Route path="/staff/login" element={<StaffLoginPage />} />
           <Route path="/staff" element={<StaffLayout />}>
             <Route index element={<StaffHomePage />} />
+            <Route path="orders" element={<WaiterOrdersPage />} />
+            <Route path="kitchen" element={<KitchenOrdersPage />} />
             <Route path="availability" element={<KitchenAvailabilityPage />} />
             <Route path="change-password" element={<StaffChangePasswordPage />} />
           </Route>

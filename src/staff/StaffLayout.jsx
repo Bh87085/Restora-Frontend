@@ -7,6 +7,8 @@ import { ROLE_LABEL } from "./roles.js";
 // it. (The server checks roles too; this list only decides what to show.)
 const STAFF_PAGES = [
   { to: "/staff", label: "Home", end: true, roles: ["waiter", "kitchen"] },
+  { to: "/staff/orders", label: "Orders", roles: ["waiter"] },
+  { to: "/staff/kitchen", label: "Kitchen", roles: ["kitchen"] },
   { to: "/staff/availability", label: "Menu availability", roles: ["kitchen"] },
   { to: "/staff/change-password", label: "Change password", roles: ["waiter", "kitchen"] },
 ];
