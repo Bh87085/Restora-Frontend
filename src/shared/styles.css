@@ -538,3 +538,16 @@ code { font-size: 0.85em; }
 .livestatus { display: flex; align-items: center; gap: 0.75rem; margin: 0.25rem 0 1rem; font-size: 0.9rem; }
 .livestatus__on { color: #1b7a3a; font-weight: 600; }
 .livestatus__off { color: var(--muted); }
+
+/* Admin orders screen: the note line, the cancel / reassign forms and the filter */
+.ordercard__note { margin: 0; }
+.ordercard__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
+.ordercard__panel { display: grid; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 0.6rem; }
+.ordercard__panel label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.9rem; }
+.ordercard__panel textarea, .ordercard__panel select {
+  font: inherit; padding: 0.4rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+.ordercard__panelbtns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.adminfilter { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.adminfilter select { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.adminfilter .livestatus { margin: 0; }
