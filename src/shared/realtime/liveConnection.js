@@ -2,7 +2,7 @@
 //
 // What it does:
 //   1. asks for a one-time ticket (getTicket), then opens the WebSocket with it;
-//   2. forwards the small order events ("order.placed", "order.updated") to onEvent;
+//   2. forwards the small events ("order.placed", "order.updated", "payment.updated") to onEvent;
 //   3. if the connection drops, waits a little (longer each time) and connects again with a
 //      NEW ticket (a ticket works only once);
 //   4. after a reconnect it sends {type: "resync"}, because events sent while we were
@@ -83,7 +83,7 @@ export function createLiveConnection({
         onStatus(true);
         if (connectedBefore) onEvent({ type: "resync" });
         connectedBefore = true;
-      } else if (typeof event.type === "string" && event.type.startsWith("order.")) {
+      } else if (typeof event.type === "string" && /^(order|payment)\./.test(event.type)) {
         onEvent(event);
       }
     };

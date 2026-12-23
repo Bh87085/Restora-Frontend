@@ -98,12 +98,15 @@ test("order events are forwarded; pongs, bad data and unknown types are ignored"
   ws.say({ type: "connected", role: "kitchen" });
   ws.say({ type: "order.placed", order_id: 1, status: "PLACED" });
   ws.say({ type: "order.updated", order_id: 1, status: "ACCEPTED_BY_WAITER" });
+  ws.say({ type: "payment.updated", order_id: 1, status: "SUCCESSFUL" });
   ws.say("pong");
   ws.say("not json {");
   ws.say({ type: "something.else" });
+  ws.say({ type: "paymentx.updated" });
   assert.deepEqual(t.events, [
     { type: "order.placed", order_id: 1, status: "PLACED" },
     { type: "order.updated", order_id: 1, status: "ACCEPTED_BY_WAITER" },
+    { type: "payment.updated", order_id: 1, status: "SUCCESSFUL" },
   ]);
 });
 

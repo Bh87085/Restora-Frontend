@@ -551,3 +551,13 @@ code { font-size: 0.85em; }
 .adminfilter { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
 .adminfilter select { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 .adminfilter .livestatus { margin: 0; }
+
+/* Bill and receipt on the order screen */
+.bill { border: 1px solid var(--line); border-radius: 12px; padding: 1rem; margin: 1rem 0; display: grid; gap: 0.6rem; background: #fff; }
+.bill h2 { margin: 0; font-size: 1.1rem; }
+.bill p { margin: 0; }
+.bill--paid { border-color: #1b7a3a; }
+.bill__row { display: flex; justify-content: space-between; gap: 1rem; }
+.bill__ok { color: #1b7a3a; font-weight: 700; }
+.bill__notice { color: var(--muted); font-size: 0.9rem; }
+@media print { .bill ~ *, header, footer, .livestatus, .btn { display: none !important; } }

@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { ApiError, apiFetch } from "../shared/api.js";
 import { useAuth } from "../shared/auth/AuthContext.jsx";
 import LiveStatus from "../shared/components/LiveStatus.jsx";
+import BillPanel from "./BillPanel.jsx";
 import { formatTime, statusLabel } from "../shared/orderStatus.js";
 import { useLiveOrders } from "../shared/realtime/useLiveOrders.js";
 
@@ -11,6 +12,7 @@ export default function OrderPage() {
   const { id } = useParams();
   const { user, loading } = useAuth();
   const [order, setOrder] = useState(null);
+  const [payment, setPayment] = useState(null); // the newest payment of this order, or null
   const [error, setError] = useState("");
   const [notFound, setNotFound] = useState(false);
 
@@ -24,6 +26,13 @@ export default function OrderPage() {
       if (shownId.current !== asked) return;
       setOrder(data);
       setError("");
+      // The payment is read separately: if it fails, the order still shows.
+      try {
+        const pay = await apiFetch(`/orders/${encodeURIComponent(asked)}/payment`);
+        if (shownId.current === asked) setPayment(pay);
+      } catch {
+        // keep what we had
+      }
     } catch (e) {
       if (shownId.current !== asked) return;
       // Someone else's order and a missing one look the same (404) on purpose.
@@ -36,6 +45,7 @@ export default function OrderPage() {
     shownId.current = id;
     if (!user) return;
     setOrder(null);
+    setPayment(null);
     setNotFound(false);
     load();
   }, [id, user, load]);
@@ -88,6 +98,8 @@ export default function OrderPage() {
               <span>Total</span>
               <strong>₹{order.total}</strong>
             </div>
+
+            <BillPanel order={order} payment={payment} onRefresh={load} />
 
             <LiveStatus live={live} onRefresh={load} />
             <p>
