@@ -8,6 +8,7 @@ import StaffOrderCard from "../shared/components/StaffOrderCard.jsx";
 import { adminStatusLabel } from "../shared/orderStatus.js";
 import { useLiveOrders } from "../shared/realtime/useLiveOrders.js";
 import AdminNav from "./AdminNav.jsx";
+import OrderTimeline from "./OrderTimeline.jsx";
 
 const STATUSES = [
   "PLACED", "ACCEPTED_BY_WAITER", "SENT_TO_KITCHEN", "ACCEPTED_BY_KITCHEN",
@@ -34,7 +35,7 @@ function errorText(e) {
 // One order with the admin's two actions. The small forms open under the card, so a reason
 // can be typed (cancel) or a waiter picked (reassign) before anything is sent.
 function AdminOrderCard({ order, waiters, busy, onCancel, onReassign }) {
-  const [mode, setMode] = useState(null); // null | "cancel" | "reassign"
+  const [mode, setMode] = useState(null); // null | "cancel" | "reassign" | "history"
   const [reason, setReason] = useState("");
   const [waiterId, setWaiterId] = useState("");
 
@@ -55,6 +56,9 @@ function AdminOrderCard({ order, waiters, busy, onCancel, onReassign }) {
 
   const buttons = mode === null && (
     <>
+      <button type="button" className="btn btn--ghost btn--small" disabled={busy} onClick={() => setMode("history")}>
+        History
+      </button>
       {canReassign && (
         <button type="button" className="btn btn--ghost btn--small" disabled={busy} onClick={() => setMode("reassign")}>
           Reassign
@@ -68,7 +72,9 @@ function AdminOrderCard({ order, waiters, busy, onCancel, onReassign }) {
     </>
   );
 
-  const panel = mode === "cancel" ? (
+  const panel = mode === "history" ? (
+    <OrderTimeline orderId={order.id} onClose={close} />
+  ) : mode === "cancel" ? (
     <form
       className="ordercard__panel"
       onSubmit={async (event) => {

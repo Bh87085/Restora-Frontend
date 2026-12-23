@@ -9,8 +9,10 @@ import MenuPage from "./customer/MenuPage.jsx";
 import MyOrdersPage from "./customer/MyOrdersPage.jsx";
 import OrderPage from "./customer/OrderPage.jsx";
 import TableScanPage from "./customer/TableScanPage.jsx";
+import AdminDashboardPage from "./admin/AdminDashboardPage.jsx";
 import AdminMenuPage from "./admin/AdminMenuPage.jsx";
 import AdminOrdersPage from "./admin/AdminOrdersPage.jsx";
+import AdminPaymentsPage from "./admin/AdminPaymentsPage.jsx";
 import AdminStaffPage from "./admin/AdminStaffPage.jsx";
 import AdminTablesPage from "./admin/AdminTablesPage.jsx";
 import AdminTablesPrintPage from "./admin/AdminTablesPrintPage.jsx";
@@ -34,7 +36,9 @@ export default function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/orders" element={<MyOrdersPage />} />
           <Route path="/orders/:id" element={<OrderPage />} />
+          <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
           <Route path="/admin/orders" element={<AdminOrdersPage />} />
+          <Route path="/admin/payments" element={<AdminPaymentsPage />} />
           <Route path="/admin/menu" element={<AdminMenuPage />} />
           <Route path="/admin/staff" element={<AdminStaffPage />} />
           <Route path="/admin/tables" element={<AdminTablesPage />} />

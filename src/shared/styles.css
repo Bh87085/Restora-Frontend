@@ -561,3 +561,29 @@ code { font-size: 0.85em; }
 .bill__ok { color: #1b7a3a; font-weight: 700; }
 .bill__notice { color: var(--muted); font-size: 0.9rem; }
 @media print { .bill ~ *, header, footer, .livestatus, .btn { display: none !important; } }
+
+/* Admin payments */
+.paycard { border: 1px solid var(--line); border-radius: 12px; padding: 1rem; background: #fff; display: grid; gap: 0.4rem; align-content: start; }
+.paycard--attention { border-color: var(--brand); }
+.paycard p { margin: 0; }
+.paycard__head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
+.paycard__amount { font-size: 1.3rem; font-weight: 700; }
+.paycard__status { font-size: 0.85rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: #eee; }
+.paycard__status--successful, .paycard__status--refunded { background: #e3f4e8; color: #1b7a3a; }
+.paycard__status--refund_pending, .paycard__status--failed { background: #fdeaea; color: #a12727; }
+.paycard__btns { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.4rem; }
+.paycard__panel { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
+
+/* Admin dashboard */
+.dashgroup { margin-top: 1.25rem; }
+.dashgroup h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+.dashgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.75rem; }
+.dashcard { border: 1px solid var(--line); border-radius: 12px; padding: 1rem; background: #fff; display: grid; gap: 0.2rem; }
+.dashcard--warn { border-color: var(--brand); background: #fff8f0; }
+.dashcard__value { font-size: 1.7rem; font-weight: 700; }
+.dashcard__label { color: var(--muted); font-size: 0.9rem; }
+
+/* Admin order history */
+.timeline h3 { margin: 0.2rem 0 0; font-size: 0.95rem; }
+.timeline__list { margin: 0.2rem 0 0.5rem; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.9rem; }
+.timeline__reason { color: var(--muted); font-style: italic; }
